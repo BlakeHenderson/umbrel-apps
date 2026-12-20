@@ -30,4 +30,4 @@ Every app is pinned to an exact version and checked on every push. New versions 
 
 <br>
 
-<sub>The Scrypted chip comes from <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a>. The other icons were made for this store.</sub>
+<sub>The Transmission and Scrypted logos come from <a href="https://github.com/homarr-labs/dashboard-icons">Dashboard Icons</a>. The Gluetun shield was made for this store.</sub>
