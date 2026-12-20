@@ -10,7 +10,7 @@ A small community app store for umbrelOS.
 
 | | App | |
 | :---: | --- | --- |
-| <img src="icons/transmission-vpn.png" width="44" alt=""> | **Transmission VPN** | Transmission locked to your VPN, with a kill switch |
+| <img src="icons/transmission.png" width="44" alt=""> | **Transmission** | Transmission locked to your VPN, with a kill switch |
 | <img src="icons/gluetun.png" width="44" alt=""> | **Gluetun** | Your VPN as a proxy for the apps you choose |
 | <img src="icons/scrypted.png" width="44" alt=""> | **Scrypted** | Bring your cameras and doorbells into HomeKit |
 

@@ -5,11 +5,11 @@ storage:
 implements:
   - transmission
 category: networking
-name: Transmission VPN
+name: Transmission
 tagline: Transmission locked to your VPN, with a kill switch
-icon: https://raw.githubusercontent.com/BlakeHenderson/umbrel-apps/main/icons/transmission-vpn.png
+icon: https://raw.githubusercontent.com/BlakeHenderson/umbrel-apps/main/icons/transmission.png
 # renovate: datasource=docker depName=linuxserver/transmission
-version: "4.1.5-3"
+version: "4.1.5-4"
 port: 9092
 description: >-
   Transmission with every connection sent through Gluetun. Peers and trackers
@@ -43,9 +43,9 @@ repo: https://github.com/transmission/transmission
 support: https://github.com/transmission/transmission/issues
 gallery: []
 releaseNotes: >-
-  New icon. Your VPN provider is now a setting: if the app stops connecting
-  after this update, open Settings, then Advanced settings, and fill in
-  VPN_SERVICE_PROVIDER.
+  Now just called Transmission, with Transmission's logo on its own. Your VPN
+  provider is a setting: if the app stops connecting after this update, open
+  Settings, then Advanced settings, and fill in VPN_SERVICE_PROVIDER.
 dependencies: []
 path: ""
 defaultUsername: admin

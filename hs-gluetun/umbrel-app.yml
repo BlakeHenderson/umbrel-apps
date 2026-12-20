@@ -40,8 +40,8 @@ description: >-
   proxy for local addresses" on.
 
 
-  Torrent clients need the full VPN, not a proxy: use Transmission VPN for
-  that. This app is a separate VPN connection, so it
+  Torrent clients need the full VPN, not a proxy: use this store's Transmission
+  app for that. This app is a separate VPN connection, so it
   counts as one more device on your VPN account.
 developer: Quentin McGaw
 website: https://github.com/qdm12/gluetun
