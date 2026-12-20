@@ -1,0 +1,73 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "America/New_York",
+  "pinDigests": true,
+  "labels": [
+    "updates"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Keep each app's umbrel-app.yml version in step with its main image, so umbrelOS offers the update",
+      "managerFilePatterns": [
+        "/(^|/)umbrel-app\\.yml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nversion: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)(?:-\\d+)?\""
+      ],
+      "autoReplaceStringTemplate": "# renovate: datasource={{{datasource}}} depName={{{depName}}}\nversion: \"{{{newValue}}}\""
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "One pull request per app, so the image and its version bump land together",
+      "matchFileNames": [
+        "hs-*/**"
+      ],
+      "additionalBranchPrefix": "{{parentDir}}-"
+    },
+    {
+      "matchPackageNames": [
+        "qmcgaw/gluetun"
+      ],
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "extractVersion": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
+      "description": "Skip Gluetun 3.41.x",
+      "matchPackageNames": [
+        "qmcgaw/gluetun"
+      ],
+      "allowedVersions": "!/^v?3\\.41\\./"
+    },
+    {
+      "matchPackageNames": [
+        "linuxserver/transmission"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "matchPackageNames": [
+        "koush/scrypted"
+      ],
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-noble-full$"
+    },
+    {
+      "matchPackageNames": [
+        "koush/scrypted"
+      ],
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "extractVersion": "^v(?<version>\\d+\\.\\d+\\.\\d+)-noble-full$"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # The app's page is Gluetun's own status endpoint, showing the VPN's public IP
+      APP_HOST: hs-gluetun_gluetun_1
+      APP_PORT: 8000
+
+  gluetun:
+    image: qmcgaw/gluetun:v3.40.4@sha256:e10584de1f82d8999e5e6c3111901d9d56a2eed21151fb96af060f390bbdfba8
+    cap_add:
+      - NET_ADMIN
+    entrypoint:
+      - sh
+      - -c
+      - |
+        if [ -z "$$VPN_SERVICE_PROVIDER" ] || { [ -z "$$WIREGUARD_PRIVATE_KEY" ] && [ -z "$$OPENVPN_USER" ]; }; then
+          echo "No VPN key yet. In umbrelOS open this app's menu, then Settings, then Advanced settings, add your VPN details and restart the app."
+          trap 'exit 0' TERM INT
+          while true; do sleep 10 & wait $$!; done
+        fi
+        # Only the read-only status routes are open; everything else on the control server stays locked
+        cat > /tmp/control-auth.toml <<'TOML'
+        [[roles]]
+        name = "status"
+        routes = ["GET /v1/publicip/ip", "GET /v1/vpn/status"]
+        auth = "none"
+        TOML
+        exec /gluetun-entrypoint
+    environment:
+      VPN_TYPE: wireguard
+      TZ: America/New_York
+      # HTTP proxy on port 8888 for Prowlarr and any app with a proxy setting
+      HTTPPROXY: "on"
+      HTTPPROXY_STEALTH: "on"
+      HTTPPROXY_USER: proxy
+      HTTPPROXY_PASSWORD: ${APP_PASSWORD:?APP_PASSWORD is not set}
+      HTTP_CONTROL_SERVER_AUTH_CONFIG_FILEPATH: /tmp/control-auth.toml
+    volumes:
+      - ${APP_DATA_DIR}/data/gluetun:/gluetun
+    restart: on-failure

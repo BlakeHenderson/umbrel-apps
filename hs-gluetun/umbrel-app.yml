@@ -1,0 +1,91 @@
+manifestVersion: 1
+id: hs-gluetun
+storage:
+  dataRoot: data
+category: networking
+name: Gluetun
+tagline: Your VPN as a proxy for the apps you choose
+icon: https://raw.githubusercontent.com/BlakeHenderson/umbrel-apps/main/icons/gluetun.png
+# renovate: datasource=docker depName=qmcgaw/gluetun
+version: "3.40.4"
+port: 8889
+description: >-
+  Connects to your VPN and shares it through a password-protected HTTP
+  proxy. Only the apps you point at it go through the VPN; everything else on
+  your Umbrel keeps your normal connection. If the VPN drops, the proxy stops
+  working until it comes back. It never falls back to your own connection.
+
+
+  Opening the app shows the VPN's current public IP, so you can check at a
+  glance that it's connected.
+
+
+  🛠️ SETUP
+
+
+  1. From your VPN provider, download a WireGuard config file. It's usually
+  under manual or router setup.
+
+  2. Open this app's menu, then Settings, then Advanced settings. Enter your
+  provider, paste the config's PrivateKey into WIREGUARD_PRIVATE_KEY and its
+  Address into WIREGUARD_ADDRESSES, then restart the app.
+
+  3. Point an app at the proxy: host hs-gluetun_gluetun_1, port 8888, username
+  proxy, and this app's password from umbrelOS.
+
+
+  In Prowlarr: Settings, Indexers, Indexer Proxies, add Http with the details
+  above and a tag like vpn, then add that tag to the indexers that should use
+  the VPN. In Radarr or Sonarr: Settings, General, Proxy, and keep "Bypass
+  proxy for local addresses" on.
+
+
+  Torrent clients need the full VPN, not a proxy: use Transmission VPN for
+  that. This app is a separate VPN connection, so it
+  counts as one more device on your VPN account.
+developer: Quentin McGaw
+website: https://github.com/qdm12/gluetun
+submitter: Blake Henderson
+submission: https://github.com/BlakeHenderson/umbrel-apps
+repo: https://github.com/qdm12/gluetun
+support: https://github.com/qdm12/gluetun/discussions
+gallery: []
+releaseNotes: >-
+  Gluetun 3.40.4 with the HTTP proxy turned on.
+dependencies: []
+path: /v1/publicip/ip
+defaultUsername: proxy
+deterministicPassword: true
+environment:
+  - name: VPN_SERVICE_PROVIDER
+    services:
+      - gluetun
+    note: Required. Your VPN provider's name as Gluetun spells it, like mullvad, nordvpn or protonvpn.
+  - name: VPN_TYPE
+    services:
+      - gluetun
+    default: wireguard
+    options:
+      - wireguard
+      - openvpn
+    note: WireGuard works with most providers.
+  - name: WIREGUARD_PRIVATE_KEY
+    services:
+      - gluetun
+    note: The PrivateKey line from your provider's WireGuard config file.
+  - name: WIREGUARD_ADDRESSES
+    services:
+      - gluetun
+    note: The Address line from the same file. Most providers need it.
+  - name: SERVER_COUNTRIES
+    services:
+      - gluetun
+    note: Optional. Countries to connect through, comma-separated. Leave blank to let your provider choose.
+  - name: OPENVPN_USER
+    services:
+      - gluetun
+    note: OpenVPN only. Leave blank when using WireGuard.
+  - name: OPENVPN_PASSWORD
+    services:
+      - gluetun
+    note: OpenVPN only. Leave blank when using WireGuard.

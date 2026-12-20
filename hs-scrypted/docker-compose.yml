@@ -1,0 +1,12 @@
+version: "3.7"
+
+services:
+  server:
+    image: koush/scrypted:v0.150.0-noble-full@sha256:230d79ced6f2e850fe30f2153d44e1bf58ac387576c1d103c50ed5aac83de258
+    # HomeKit needs host networking for discovery and video streaming.
+    # Umbrel's own Homebridge app runs the same way, without an app proxy.
+    network_mode: host
+    # Web UI: http on port 11080, https on port 10443
+    volumes:
+      - ${APP_DATA_DIR}/data/scrypted:/server/volume
+    restart: on-failure

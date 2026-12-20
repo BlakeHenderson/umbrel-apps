@@ -1,0 +1,87 @@
+manifestVersion: 1
+id: hs-transmission-vpn
+storage:
+  dataRoot: data
+implements:
+  - transmission
+category: networking
+name: Transmission VPN
+tagline: Transmission locked to your VPN, with a kill switch
+icon: https://raw.githubusercontent.com/BlakeHenderson/umbrel-apps/main/icons/transmission-vpn.png
+# renovate: datasource=docker depName=linuxserver/transmission
+version: "4.1.5-1"
+port: 9092
+description: >-
+  Transmission with every connection sent through Gluetun. Peers and trackers
+  only ever see your VPN's address. If the tunnel drops, Transmission has no
+  network at all until it comes back, and it doesn't start until the tunnel
+  is up.
+
+
+  🛠️ SETUP
+
+
+  1. From your VPN provider, download a WireGuard config file. It's usually
+  under manual or router setup.
+
+  2. Open this app's menu, then Settings, then Advanced settings. Enter your
+  provider, paste the config's PrivateKey into WIREGUARD_PRIVATE_KEY and its
+  Address into WIREGUARD_ADDRESSES, then restart the app.
+
+  3. Log in as admin with the password umbrelOS shows for this app.
+
+
+  Downloads go to Umbrel's Downloads folder. This app counts as the
+  Transmission app that Radarr, Sonarr and Prowlarr require. In their
+  Download Clients, point Transmission at hs-transmission-vpn_gluetun_1,
+  port 9091, with the same login.
+developer: Transmission
+website: https://transmissionbt.com
+submitter: Blake Henderson
+submission: https://github.com/BlakeHenderson/umbrel-apps
+repo: https://github.com/transmission/transmission
+support: https://github.com/transmission/transmission/issues
+gallery: []
+releaseNotes: >-
+  New icon. Your VPN provider is now a setting: if the app stops connecting
+  after this update, open Settings, then Advanced settings, and fill in
+  VPN_SERVICE_PROVIDER.
+dependencies: []
+path: ""
+defaultUsername: admin
+deterministicPassword: true
+permissions:
+  - STORAGE_DOWNLOADS
+environment:
+  - name: VPN_SERVICE_PROVIDER
+    services:
+      - gluetun
+    note: Required. Your VPN provider's name as Gluetun spells it, like mullvad, nordvpn or protonvpn.
+  - name: VPN_TYPE
+    services:
+      - gluetun
+    default: wireguard
+    options:
+      - wireguard
+      - openvpn
+    note: WireGuard works with most providers.
+  - name: WIREGUARD_PRIVATE_KEY
+    services:
+      - gluetun
+    note: The PrivateKey line from your provider's WireGuard config file.
+  - name: WIREGUARD_ADDRESSES
+    services:
+      - gluetun
+    note: The Address line from the same file. Most providers need it.
+  - name: SERVER_COUNTRIES
+    services:
+      - gluetun
+    note: Optional. Countries to connect through, comma-separated. Leave blank to let your provider choose.
+  - name: OPENVPN_USER
+    services:
+      - gluetun
+    note: OpenVPN only. Leave blank when using WireGuard.
+  - name: OPENVPN_PASSWORD
+    services:
+      - gluetun
+    note: OpenVPN only. Leave blank when using WireGuard.

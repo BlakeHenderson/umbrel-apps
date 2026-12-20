@@ -1,0 +1,56 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # Transmission lives inside Gluetun's network, so its web UI is reached through the gluetun container
+      APP_HOST: hs-transmission-vpn_gluetun_1
+      APP_PORT: 9091
+
+  gluetun:
+    image: qmcgaw/gluetun:v3.40.4@sha256:e10584de1f82d8999e5e6c3111901d9d56a2eed21151fb96af060f390bbdfba8
+    cap_add:
+      - NET_ADMIN
+    # Wait quietly until a VPN key is entered in the app's settings, instead of crash-looping
+    entrypoint:
+      - sh
+      - -c
+      - |
+        if [ -z "$$VPN_SERVICE_PROVIDER" ] || { [ -z "$$WIREGUARD_PRIVATE_KEY" ] && [ -z "$$OPENVPN_USER" ]; }; then
+          echo "No VPN key yet. In umbrelOS open this app's menu, then Settings, then Advanced settings, add your VPN details and restart the app."
+          trap 'exit 0' TERM INT
+          while true; do sleep 10 & wait $$!; done
+        fi
+        exec /gluetun-entrypoint
+    environment:
+      VPN_TYPE: wireguard
+      TZ: America/New_York
+    volumes:
+      - ${APP_DATA_DIR}/data/gluetun:/gluetun
+    restart: on-failure
+
+  server:
+    image: linuxserver/transmission:4.1.5@sha256:5965c4fa29bdc5f2da0be179e12724c80c4afce1a839fcec265d534bd414c180
+    # No network of its own: every connection goes through the VPN tunnel or nowhere
+    network_mode: service:gluetun
+    depends_on:
+      - gluetun
+    # Start only once Gluetun reports the tunnel is healthy
+    entrypoint:
+      - sh
+      - -c
+      - |
+        until curl -fs -m 5 -o /dev/null http://127.0.0.1:9999; do sleep 5; done
+        exec /init
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: America/New_York
+      # Web UI login: admin and this app's Umbrel password
+      USER: admin
+      PASS: ${APP_PASSWORD:?APP_PASSWORD is not set}
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      # Umbrel's shared Downloads folder, the same one the official Radarr, Sonarr and Plex apps use
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
+    restart: on-failure

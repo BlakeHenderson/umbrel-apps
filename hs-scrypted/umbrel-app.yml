@@ -1,0 +1,39 @@
+manifestVersion: 1
+id: hs-scrypted
+storage:
+  dataRoot: data
+category: automation
+name: Scrypted
+tagline: Bring your cameras and doorbells into HomeKit
+icon: https://raw.githubusercontent.com/BlakeHenderson/umbrel-apps/main/icons/scrypted.png
+# renovate: datasource=docker depName=koush/scrypted
+version: "0.150.0-1"
+port: 11080
+description: >-
+  Scrypted is a high performance video integration platform. It connects
+  cameras and doorbells to Apple HomeKit, including HomeKit Secure Video,
+  with fast stream startup and native doorbell support.
+
+
+  This package runs the official Scrypted image with host networking, which
+  HomeKit needs for discovery and video streaming.
+
+
+  🛠️ SETUP INSTRUCTIONS
+
+
+  Open the app and create your Scrypted login. Then install the plugins you
+  need, for example Reolink (or ONVIF for doorbell presses) and HomeKit.
+developer: Koushik Dutta
+website: https://www.scrypted.app
+submitter: Blake Henderson
+submission: https://github.com/BlakeHenderson/umbrel-apps
+repo: https://github.com/koush/scrypted
+support: https://github.com/koush/scrypted/discussions
+gallery: []
+releaseNotes: >-
+  New icon that fills the whole tile. Scrypted itself is unchanged (0.150.0).
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

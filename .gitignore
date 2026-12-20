@@ -1,0 +1,4 @@
+.DS_Store
+# never commit VPN keys if you copy them in here by mistake
+*.key
+*.conf.local
