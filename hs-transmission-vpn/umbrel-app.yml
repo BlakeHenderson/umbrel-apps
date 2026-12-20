@@ -9,7 +9,7 @@ name: Transmission VPN
 tagline: Transmission locked to your VPN, with a kill switch
 icon: https://raw.githubusercontent.com/BlakeHenderson/umbrel-apps/main/icons/transmission-vpn.png
 # renovate: datasource=docker depName=linuxserver/transmission
-version: "4.1.5-2"
+version: "4.1.5-3"
 port: 9092
 description: >-
   Transmission with every connection sent through Gluetun. Peers and trackers
